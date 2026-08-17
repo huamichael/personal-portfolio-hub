@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Hua — Portfolio</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Michael Hua</h1>
+    <p class="subtitle">Computer Science @ University of Michigan · github.com/{{ username }}</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label for="language-filter">Language</label>
+      <select id="language-filter">
+        <option value="">All</option>
+      </select>
+
+      <label for="sort-by">Sort by</label>
+      <select id="sort-by">
+        <option value="updated">Recently updated</option>
+        <option value="stars">Stars</option>
+        <option value="name">Name</option>
+      </select>
+    </section>
+
+    {% if error %}
+    <p class="error">Couldn't load repos from GitHub right now: {{ error }}</p>
+    {% endif %}
+
+    <section id="repo-grid" class="repo-grid">
+      {% for repo in repos %}
+      <article class="repo-card" data-language="{{ repo.language or '' }}">
+        <h2><a href="{{ repo.url }}" target="_blank" rel="noopener">{{ repo.name }}</a></h2>
+        <p class="repo-desc">{{ repo.description or "No description provided." }}</p>
+        <div class="repo-meta">
+          {% if repo.language %}<span class="lang">{{ repo.language }}</span>{% endif %}
+          <span class="stars">★ {{ repo.stars }}</span>
+          <span class="forks">⑂ {{ repo.forks }}</span>
+        </div>
+      </article>
+      {% else %}
+      <p>No repositories found.</p>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer>
+    <p>Data served live from the GitHub REST API · FastAPI backend</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

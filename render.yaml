@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: personal-portfolio-hub
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: GITHUB_USERNAME
+        value: huamichael
+      - key: GITHUB_TOKEN
+        sync: false  # set manually in Render dashboard as a secret, never commit it
+    healthCheckPath: /healthz
